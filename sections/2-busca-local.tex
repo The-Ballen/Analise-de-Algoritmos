@@ -30,19 +30,19 @@ O Algoritmo~\ref{alg:busca-local} apresenta uma versão com a regra da melhor me
 \caption{Busca local com regra da melhor melhoria.}
 \label{alg:busca-local}
 \begin{algorithmic}[1]
-\STATE $s \gets s_0$
-\WHILE{verdadeiro}
-    \STATE $s_{\text{melhor}} \gets s$
-    \FOR{cada $s' \in N(s)$}
-        \IF{$f(s') < f(s_{\text{melhor}})$}
-            \STATE $s_{\text{melhor}} \gets s'$
-        \ENDIF
-    \ENDFOR
-    \IF{$f(s_{\text{melhor}}) \ge f(s)$}
-        \RETURN $s$
-    \ENDIF
-    \STATE $s \gets s_{\text{melhor}}$
-\ENDWHILE
+\State $s \gets s_0$
+\While{verdadeiro}
+    \State $s_{\text{melhor}} \gets s$
+    \For{cada $s' \in N(s)$}
+        \If{$f(s') < f(s_{\text{melhor}})$}
+            \State $s_{\text{melhor}} \gets s'$
+        \EndIf
+    \EndFor
+    \If{$f(s_{\text{melhor}}) \ge f(s)$}
+        \State \Return $s$
+    \EndIf
+    \State $s \gets s_{\text{melhor}}$
+\EndWhile
 \end{algorithmic}
 \footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
 \end{algorithm}
