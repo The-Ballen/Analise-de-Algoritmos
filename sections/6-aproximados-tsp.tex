@@ -43,7 +43,7 @@ Tabela~\ref{tab:crescimento-fatorial}.
 \end{tabular}
 
 \vspace{0.15cm}
-\parbox{10.4cm}{\footnotesize\textit{Fonte:} Elaborada pelos autores (2026)}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 Contudo, esse argumento não demonstra que o TSP é intratável: demonstra que
@@ -80,7 +80,7 @@ promessa é precisa: a rota devolvida custa no máximo uma vez e meia a rota
 ótima, ou seja, nunca mais de 50\% acima do melhor possível. É uma garantia
 para o pior caso, e não uma média observada. Vale apenas nesse cenário, pois
 sem a desigualdade triangular nenhum método consegue garantir erro limitado.
-Publicado em 1976 \cite{christofides1976}. O procedimento pode ser dividido em 
+Publicado por Nicos Christofides em 1976 \cite{christofides1976}, o procedimento pode ser dividido em
 quatro etapas.
 
 \begin{enumerate}
@@ -150,7 +150,7 @@ A segunda é que garantia não é desempenho: métodos de busca local sem
 certificação alguma costumam entregar rotas mais curtas em instâncias reais. O
 Christofides é a melhor garantia demonstrável, não o melhor resultado obtido.
 
-\section{Apresentação do algoritmo de Christofides}
+\subsection{Formalização do Algoritmo de Christofides}
 \label{sec:christofides}
 
 O Algoritmo~\ref{alg:christofides} formaliza as quatro etapas. A notação
@@ -160,7 +160,7 @@ mínima; $d_T(v)$ é o grau do vértice $v$ em $T$; $G_0$ é o subgrafo
 multiconjuntos, pois $T$ e $E$ podem conter arestas com os mesmos extremos.
 
 \begin{algorithm}[ht]
-	\caption{\textsc{Christofides}$(G)$}
+	\caption{\textsc{Christofides}$(G)$.}
 	\label{alg:christofides}
 	\noindent\textbf{Entrada:} grafo completo $G = (V, A)$ com custos métricos $c$\\
 	\noindent\textbf{Saída:} circuito hamiltoniano $H$
@@ -179,10 +179,11 @@ multiconjuntos, pois $T$ e $E$ podem conter arestas com os mesmos extremos.
 	\State $L \gets L \setminus \{l_k\}$
 	\EndWhile
 	\end{algorithmic}
-	\footnotesize{\textit{Fonte:} Carvalho (2019)}
+	\vspace{0.15cm}
+	\footnotesize{\textit{Fonte:} Adaptado de \citeonline{carvalho2019}.}
 \end{algorithm}
 
-\section{Aplicação do algoritmo a um grafo pequeno}
+\section{Aplicação do Algoritmo a um Grafo Pequeno}
 \label{sec:aplicacao-christofides}
 
 A instância da Figura~\ref{fig:exemplo-christofides} tem cinco cidades: uma no
@@ -212,7 +213,9 @@ custo $2$, não haverá economia alguma. Isso ficará visível na etapa 6.
 	\textbf{E} & 1 & 2 & 1 & 1 & --- \\
 	\hline
 	\end{tabular}
-	\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026)}
+
+	\vspace{0.15cm}
+	\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 \textbf{Etapa 1 --- a árvore mais barata.} Existem oito ligações de custo $1$ e
@@ -243,8 +246,10 @@ dobro. O exemplo adota o par de lados opostos.
 		2 & E--C e D--B & 2 & menor custo \\
 		3 & E--B e D--C & 4 & mais caro \\
 		\hline
-		\multicolumn{4}{c}{\footnotesize\textit{Fonte:} Elaborada pelos autores (2026).} \\
 	\end{tabular}
+
+	\vspace{0.15cm}
+	\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 A lição da tabela: a opção mais cara é justamente a que usa as duas ligações de
@@ -296,18 +301,18 @@ cobre a pior delas, nunca a melhor.
 	2 & Cidades com ligações ímpares & B, C, D, E \\
 	3 & Pareamento mais barato & E--D e C--B \\
 	4 & Soma das duas partes & 6 ligações, todas em número par \\
-	5 & Trajeto sem repetir ligação & A D E A B C A \\
-	6 & Rota final & A D E B C A \\
+	5 & Trajeto sem repetir ligação & $A \to D \to E \to A \to B \to C \to A$ \\
+	6 & Rota final & $A \to D \to E \to B \to C \to A$ \\
 	\hline
-	Ref. & Melhor rota possível & A B C E D A \\
+	Ref. & Melhor rota possível & $A \to B \to C \to E \to D \to A$ \\
 	\hline
 \end{tabular}
 
 \vspace{0.15cm}
-\parbox{12.8cm}{\footnotesize\textit{Fonte:} Elaborada pelos autores (2026)}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
-A Figura~\ref{fig:exemplo-christofides} reproduz as oito etapas do procedimento,
+A Figura~\ref{fig:exemplo-christofides} ilustra visualmente a sequência de passos do procedimento,
 da instância inicial à rota final.
 
 \begin{figure}[!ht]
@@ -315,14 +320,12 @@ da instância inicial à rota final.
 		\caption{Etapas do algoritmo de Christofides no exemplo de cinco cidades.}
 		\label{fig:exemplo-christofides}
 		\vspace{0.2cm}
-		\makebox[\linewidth][c]{%
-				\hspace*{-0.5cm}%
-				\includegraphics[width=1.15\linewidth]{figures/christofides-quadrado.png}%
-		}
-		\vspace{0.2cm}
-		\footnotesize{\textit{Fonte:} Adaptada de Wikipédia (2026)}.
+		\includegraphics[trim=210 0 210 0, clip, width=0.95\linewidth]{figures/christofides-quadrado.png}
+		\par\vspace{0.2cm}
+		\footnotesize{\textit{Fonte:} Adaptada de \citeonline{wikipedia_christofides}.}
 \end{figure}
-\section{Explicação da garantia de aproximação oferecida pelo método}
+
+\section{Explicação da Garantia de Aproximação Oferecida pelo Método}
 \label{sec:garantia-christofides}
 
 A garantia é uma frase: a rota devolvida custa, no pior caso, uma vez e meia a
@@ -353,22 +356,20 @@ pareamento e $c(H^{*})$ o da melhor rota possível.
 O ponto central costuma passar em branco: a demonstração nunca usa o valor da
 melhor rota, apenas o fato de que a árvore e o pareamento custam, cada um, no
 máximo uma fração dela. É por isso que a garantia vale para toda instância
-métrica. Mesmo raciocínio do certificado por limite da Seção~\ref{sec:qualidade}.
+métrica, seguindo o mesmo raciocínio do certificado por limite apresentado na Seção~\ref{sec:qualidade}.
 
 Vale separar garantia de resultado. A cota descreve o pior caso, e o pior caso é
 raro: no exemplo da Seção~\ref{sec:aplicacao-christofides}, a rota custou $6$
 contra $5$ da melhor possível, vinte por cento acima, embora o limite permitisse
-chegar a $7{,}50$.
+chegar a $7{,}50$. Ainda assim, existem famílias de instâncias métricas nas quais a razão obtida pelo algoritmo de Christofides se aproxima arbitrariamente de $3/2$, mostrando que a análise do método é justa. Somente mais de quatro décadas após sua publicação, \citeonline{karlin2021} obtiveram a primeira melhoria teórica comprovada abaixo do fator $3/2$ para o TSP métrico.
 
-\section{Condições necessárias para a validade da garantia}
+\section{Condições Necessárias para a Validade da Garantia}
 \label{sec:condicoes-garantia}
 
 O fator de uma vez e meia depende de três características da instância. A falta
 de qualquer uma derruba a demonstração.
 
-A primeira é a \textbf{desigualdade triangular}, usada em um único ponto: na
-etapa 6, ao afirmar que o atalho não encarece o percurso. Sem ela, o atalho pode
-devolver rota mais longa e a conta desmonta. E não se trata de um limite pior:
+A primeira é a \textbf{desigualdade triangular}, usada em dois pontos cruciais: na etapa~3, para garantir que o ciclo restrito às cidades de grau ímpar custe no máximo $c(H^{*})$ (sustentando a cota $c(M) \le c(H^{*})/2$), e na etapa~6, ao afirmar que o atalho no circuito euleriano não encarece o percurso. Sem ela, tanto a cota do pareamento quanto os atalhos deixam de valer e a demonstração desmonta. E não se trata de um limite pior:
 sem a desigualdade, aproximar o problema por qualquer fator fixo equivaleria a
 resolver um problema NP-completo, ou seja, não existe limite algum. Isso exige
 distâncias euclidianas, de quarteirão ou tempos de viagem consistentes.
@@ -385,11 +386,11 @@ cidades ímpares, o pareamento pode não existir.
 \centering
 \caption{As três condições exigidas pela garantia e o efeito da ausência de cada uma.}
 \label{tab:condicoes-garantia}
-\begin{tabular}{p{4.2cm}p{4.6cm}p{4.8cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}}
 \hline
 \textbf{Condição} & \textbf{Onde o algoritmo usa} & \textbf{O que acontece sem ela} \\
 \hline
-Desigualdade triangular & Etapa 6, ao cortar as repetições & O atalho pode encarecer o percurso e a garantia deixa de valer \\
+Desigualdade triangular & Etapas 3 e 6, na cota do pareamento e ao cortar repetições & A cota do pareamento e os atalhos falham e a garantia deixa de valer \\
 \hline
 Distâncias simétricas & Etapa 3, no pareamento entre pares & É preciso outra formulação, e o limite garantido piora \\
 \hline
@@ -398,7 +399,7 @@ Todas as ligações disponíveis & Etapa 3, ao parear as cidades ímpares & O pa
 \end{tabular}
 
 \vspace{0.15cm}
-\parbox{8.4cm}{\footnotesize\textit{Fonte:} Elaborada pelos autores (2026).}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 Em mapa de ruas a terceira condição quase nunca vale, porque a malha é esparsa.

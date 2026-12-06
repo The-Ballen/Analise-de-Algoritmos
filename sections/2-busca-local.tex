@@ -44,10 +44,11 @@ O Algoritmo~\ref{alg:busca-local} apresenta uma versão com a regra da melhor me
     \State $s \gets s_{\text{melhor}}$
 \EndWhile
 \end{algorithmic}
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026).}
 \end{algorithm}
 
-A busca local pura pode ser combinada com mecanismos de diversificação. O multi-start executa a busca a partir de várias soluções iniciais e mantém a melhor. A busca local iterada (\textit{Iterated Local Search} -- ILS) perturba a solução corrente com um movimento de grande alcance e aplica novamente a busca local, aceitando a nova solução se ela for melhor. O tabu search mantém uma memória de movimentos recentes para evitar ciclos, e o simulated annealing aceita, com certa probabilidade, movimentos que pioram o custo, permitindo escapar de ótimos locais. Essas meta-heurísticas preservam a estrutura básica da busca local, mas trocam parte da simplicidade por maior capacidade de exploração \cite{souza_ufop, goldbarg2005, aarts2003}.
+A busca local pura pode ser combinada com mecanismos de diversificação. O \textit{multi-start} executa a busca a partir de várias soluções iniciais e mantém a melhor. A busca local iterada (\textit{Iterated Local Search} -- ILS) perturba a solução corrente com um movimento de grande alcance e aplica novamente a busca local, aceitando a nova solução se ela for melhor. O \textit{tabu search} mantém uma memória de movimentos recentes para evitar ciclos, e o \textit{simulated annealing} aceita, com certa probabilidade, movimentos que pioram o custo, permitindo escapar de ótimos locais. Essas meta-heurísticas preservam a estrutura básica da busca local, mas trocam parte da simplicidade por maior capacidade de exploração \cite{souza_ufop, goldbarg2005, aarts2003}.
 
 No TSP, a busca local é particularmente natural porque uma rota é uma permutação das cidades e qualquer alteração na ordem produz uma rota vizinha. A solução inicial pode ser obtida pela Heurística do Vizinho Mais Próximo, apresentada no capítulo anterior, ou por outra construção rápida. A busca local não substitui o algoritmo construtivo: ela o complementa, corrigindo decisões locais ruins que a construção gulosa não conseguiu prever. O custo por iteração depende do número de movimentos da vizinhança e do custo de avaliar cada movimento; para o 2-opt, por exemplo, há $O(n^2)$ movimentos por iteração \cite{croes1958, johnson1997}.
 
@@ -62,7 +63,7 @@ e o movimento é aceito quando $\Delta(i,j) < 0$. O número de pares de arestas 
 
 Em instâncias euclidianas, duas arestas que se cruzam podem ser substituídas por duas arestas que não se cruzam e cuja soma é menor, como consequência da desigualdade triangular. Por isso, um movimento 2-opt que remove um cruzamento sempre reduz o custo. A recíproca não é verdadeira: o 2-opt também pode substituir conexões longas que não se cruzam, desde que a soma das novas arestas seja menor \cite{feofiloff_caixeiro}.
 
-Vizinhanças maiores ampliam o alcance da busca. O 3-opt remove três arestas e reconecta os três segmentos de todas as formas válidas, com $O(n^3)$ movimentos por iteração. O Or-opt desloca um segmento de uma, duas ou três cidades para outra posição da rota, com $O(n^2)$ movimentos. A troca simples (\textit{swap}) permuta duas cidades, e a inserção remove uma cidade e a recoloca em outra posição. O double bridge, um movimento 4-opt, troca dois pares de arestas de modo a perturbar a rota sem inverter grandes trechos; ele é usado para escapar de ótimos locais em buscas iteradas. O Lin--Kernighan \cite{lin1973} generaliza essa ideia e encadeia um número variável de trocas, obtendo rotas de alta qualidade a um custo próximo ao do 2-opt em implementações eficientes \cite{helsgaun2000, rego2011}.
+Vizinhanças maiores ampliam o alcance da busca. O 3-opt remove três arestas e reconecta os três segmentos de todas as formas válidas, com $O(n^3)$ movimentos por iteração. O Or-opt desloca um segmento de uma, duas ou três cidades para outra posição da rota, com $O(n^2)$ movimentos. A troca simples (\textit{swap}) permuta duas cidades, e a inserção remove uma cidade e a recoloca em outra posição. O \textit{double bridge}, um movimento 4-opt, troca dois pares de arestas de modo a perturbar a rota sem inverter grandes trechos; ele é usado para escapar de ótimos locais em buscas iteradas. O método de Lin--Kernighan \cite{lin1973} generaliza essa ideia e encadeia um número variável de trocas, obtendo rotas de alta qualidade a um custo próximo ao do 2-opt em implementações eficientes \cite{helsgaun2000, rego2011}.
 
 \begin{table}[htb]
 \centering
@@ -77,12 +78,13 @@ Vizinhanças maiores ampliam o alcance da busca. O 3-opt remove três arestas e 
 2-opt & Remove duas arestas não adjacentes e inverte o trecho entre elas. & $O(n^2)$ & Melhoria básica e remoção de cruzamentos. \\ \hline
 3-opt & Remove três arestas e reconecta os três segmentos de todas as formas válidas. & $O(n^3)$ & Melhoria de qualidade com custo maior. \\ \hline
 Or-opt & Desloca um segmento de até três cidades para outra posição. & $O(n^2)$ & Reorganização local de trechos curtos. \\ \hline
-Swap & Permuta duas cidades de posição. & $O(n^2)$ & Diversificação simples. \\ \hline
-Double bridge & Troca dois pares de arestas sem inverter grandes trechos. & $O(1)$ por perturbação & Perturbação em busca local iterada. \\ \hline
+\textit{Swap} & Permuta duas cidades de posição. & $O(n^2)$ & Diversificação simples. \\ \hline
+\textit{Double bridge} & Troca dois pares de arestas sem inverter grandes trechos. & $O(1)$ por perturbação & Perturbação em busca local iterada. \\ \hline
 Lin--Kernighan & Encadeia um número variável de trocas, aprofundando a busca. & Variável & Rotas de alta qualidade em instâncias grandes. \\ \hline
 \end{tabular}
 
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 \section{Aplicação de uma Estratégia de Busca Local ao Exemplo do TSP}
@@ -106,7 +108,8 @@ Para ilustrar a aplicação, considere cinco cidades $A(3,7)$, $B(9,9)$, $C(0,0)
 \textbf{E} & $5{,}39$ & $4{,}12$ & $9{,}43$ & $4{,}00$ & $0$ \\ \hline
 \end{tabular}
 
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 Os valores da matriz são arredondados para duas casas decimais; os cálculos a seguir usam as distâncias euclidianas exatas, o que pode produzir diferenças de uma unidade na última casa decimal.
@@ -142,12 +145,14 @@ A solução inicial é obtida pela Heurística do Vizinho Mais Próximo a partir
   \node at (4.5,-1.6) {(b)};
 \end{tikzpicture}
 \end{minipage}
-\caption{Instância de cinco cidades. (a) Rota inicial obtida pelo vizinho mais próximo; as arestas tracejadas $D$--$A$ e $B$--$C$ se cruzam. (b) Rota final após as duas trocas 2-opt da Subseção 2.4.3, sem cruzamentos.}
+\caption{Instância de cinco cidades. (a) Rota inicial obtida pelo vizinho mais próximo; as arestas tracejadas $D$--$A$ e $B$--$C$ se cruzam. (b) Rota final após as duas trocas 2-opt das Subseções~\ref{subsec:primeira-iteracao} e~\ref{subsec:segunda-iteracao}, sem cruzamentos.}
 \label{fig:rotas-2opt}
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}.
+
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{figure}
 
-\subsection{Primeira iteração}
+\subsection{Primeira iteração}\label{subsec:primeira-iteracao}
 
 A primeira iteração avalia todos os pares de arestas não adjacentes da rota inicial. A Tabela~\ref{tab:candidatos-2opt} resume os cinco movimentos possíveis. O maior ganho remove $D$--$A$ e $B$--$C$ e insere $D$--$B$ e $A$--$C$:
 \begin{equation}
@@ -173,12 +178,13 @@ $D$--$A$ ($7{,}81$) e $C$--$E$ ($9{,}43$) & $D$--$C$ ($8{,}06$) e $A$--$E$ ($5{,
 $E$--$D$ ($4{,}00$) e $A$--$B$ ($6{,}32$) & $E$--$A$ ($5{,}39$) e $D$--$B$ ($8{,}06$) & $+3{,}12$ & $43{,}42$ \\ \hline
 \end{tabular}
 
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 Os demais movimentos também reduzem o custo, mas em menor grau; o último aumenta o custo e é rejeitado. A escolha do maior ganho é a regra da melhor melhoria. Observe que o movimento de maior ganho é justamente o que remove o cruzamento, o que confirma a intuição geométrica discutida na seção anterior.
 
-\subsection{Segunda iteração e critério de parada}
+\subsection{Segunda iteração e critério de parada}\label{subsec:segunda-iteracao}
 
 A segunda iteração parte da rota $E \rightarrow D \rightarrow B \rightarrow A \rightarrow C \rightarrow E$. O maior ganho remove $D$--$B$ e $C$--$E$ e insere $D$--$C$ e $B$--$E$:
 \begin{equation}
@@ -209,7 +215,8 @@ Após a segunda troca (final) & $E$--$D$--$C$--$A$--$B$--$E$ & $30{,}13$ & $25{,
 Ótima (enumeração completa) & $A$--$B$--$E$--$D$--$C$--$A$ & $30{,}13$ & $25{,}24\%$ \\ \hline
 \end{tabular}
 
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
 O primeiro movimento é o de maior ganho porque remove o cruzamento e substitui duas arestas longas por duas mais curtas. O segundo não remove cruzamento algum, mas encurta a conexão $C$--$E$, que era longa na rota intermediária. A soma dos dois ganhos explica a redução de $25{,}24\%$ em relação à solução gulosa. A busca local, portanto, corrigiu uma decisão local ruim do vizinho mais próximo sem reconstruir a rota desde o início \cite{johnson1997}.
@@ -218,11 +225,11 @@ A rota final é 2-ótima, pois todos os cinco movimentos 2-opt aumentam o custo.
 
 \section{Limitações das Estratégias de Busca Local}
 
-A principal limitação da busca local é que ela garante apenas otimalidade local. Uma rota 2-ótima pode exigir a remoção simultânea de três ou mais arestas para melhorar, possibilidade que nenhum movimento 2-opt isolado revela. Papadimitriou e Steiglitz \cite{papadimitriou1977} mostraram que, a menos que $P = NP$, nenhum algoritmo de busca local com tempo polinomial por iteração garante razão de aproximação constante para o TSP: existem instâncias em que o ótimo local está arbitrariamente longe do global. Assim, o fato de o algoritmo parar não significa que a rota seja boa em relação ao ótimo.
+A principal limitação da busca local é que ela garante apenas otimalidade local. Uma rota 2-ótima pode exigir a remoção simultânea de três ou mais arestas para melhorar, possibilidade que nenhum movimento 2-opt isolado revela. \citeonline{papadimitriou1977} mostraram que, a menos que $\mathrm{P} = \mathrm{NP}$, nenhum algoritmo de busca local com tempo polinomial por iteração garante razão de aproximação constante para o TSP: existem instâncias em que o ótimo local está arbitrariamente longe do global. Assim, o fato de o algoritmo parar não significa que a rota seja boa em relação ao ótimo.
 
-O resultado também depende da solução inicial e da vizinhança. Pontos de partida diferentes levam a bacias de atração diferentes, e uma vizinhança pequena pode não conter o movimento necessário para sair de um ótimo local. Práticas como multi-start, perturbação por double bridge (busca local iterada), simulated annealing e tabu search amenizam o problema, mas não eliminam a ausência de garantia. Além disso, a escolha de parâmetros e a ordem de avaliação dos movimentos influenciam o tempo de execução e a qualidade final \cite{souza_ufop, goldbarg2005, aarts2003}.
+O resultado também depende da solução inicial e da vizinhança. Pontos de partida diferentes levam a bacias de atração diferentes, e uma vizinhança pequena pode não conter o movimento necessário para sair de um ótimo local. Práticas como \textit{multi-start}, perturbação por \textit{double bridge} (busca local iterada), \textit{simulated annealing} e \textit{tabu search} amenizam o problema, mas não eliminam a ausência de garantia. Além disso, a escolha de parâmetros e a ordem de avaliação dos movimentos influenciam o tempo de execução e a qualidade final \cite{souza_ufop, goldbarg2005, aarts2003}.
 
-O custo por iteração do 2-opt é $O(n^2)$, mas o número de iterações pode ser exponencial no pior caso. Englert, Röglin e Vöcking \cite{englert2014} analisaram o 2-opt e mostraram que, embora o algoritmo seja rápido em muitos casos, existem instâncias em que ele realiza um número muito grande de iterações. Na prática, porém, o método converge rapidamente e fica a poucos pontos percentuais do ótimo em instâncias euclidianas, especialmente quando combinado com vizinhanças maiores e estruturas de dados eficientes \cite{johnson1997, helsgaun2000}.
+O custo por iteração do 2-opt é $O(n^2)$, mas o número de iterações pode ser exponencial no pior caso. \citeonline{englert2014} analisaram o 2-opt e mostraram que, embora o algoritmo seja rápido em muitos casos, existem instâncias em que ele realiza um número muito grande de iterações. Na prática, porém, o método converge rapidamente e fica a poucos pontos percentuais do ótimo em instâncias euclidianas, especialmente quando combinado com vizinhanças maiores e estruturas de dados eficientes \cite{johnson1997, helsgaun2000}.
 
 \begin{table}[htb]
 \centering
@@ -235,12 +242,13 @@ O custo por iteração do 2-opt é $O(n^2)$, mas o número de iterações pode s
 \rowcolor{gray!20}
 \textbf{Limitação} & \textbf{Consequência} & \textbf{Mitigação} \\ \hline
 Ótimo local & A solução pode ser a melhor da vizinhança e estar longe do ótimo global. & Vizinhanças maiores, 3-opt, Lin--Kernighan e perturbações. \\ \hline
-Dependência da solução inicial & Pontos de partida diferentes produzem resultados diferentes. & Multi-start e construções diversificadas. \\ \hline
+Dependência da solução inicial & Pontos de partida diferentes produzem resultados diferentes. & \textit{Multi-start} e construções diversificadas. \\ \hline
 Custo computacional & $O(n^2)$ por iteração no 2-opt e número de iterações não polinomial no pior caso. & Estruturas de dados eficientes, listas de vizinhos e critérios de parada. \\ \hline
-Ausência de certificado & Parar não prova que a rota é globalmente ótima. & Limites inferiores e métodos exatos (branch-and-bound). \\ \hline
+Ausência de certificado & Parar não prova que a rota é globalmente ótima. & Limites inferiores e métodos exatos (\textit{branch-and-bound}). \\ \hline
 \end{tabular}
 
-\footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
+\vspace{0.15cm}
+\footnotesize{\textit{Fonte:} Elaborada pelos autores (2026).}
 \end{table}
 
-Por fim, ao parar, o algoritmo certifica apenas que não há melhoria na vizinhança; ele não fornece um certificado de otimalidade global. Para provar que uma rota é ótima, são necessários limites inferiores ou métodos exatos, como o backtracking e o branch-and-bound discutidos nos próximos capítulos. A busca local, portanto, é uma ferramenta eficiente para melhorar rapidamente uma solução viável, mas não substitui os métodos que garantem otimalidade \cite{cormen2012, miyazawa_intro}.
+Por fim, ao parar, o algoritmo certifica apenas que não há melhoria na vizinhança; ele não fornece um certificado de otimalidade global. Para provar que uma rota é ótima, são necessários limites inferiores ou métodos exatos, como o \textit{backtracking} e o \textit{branch-and-bound} discutidos nos próximos capítulos. A busca local, portanto, é uma ferramenta eficiente para melhorar rapidamente uma solução viável, mas não substitui os métodos que garantem otimalidade \cite{cormen2012, miyazawa_intro}.
