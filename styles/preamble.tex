@@ -20,6 +20,31 @@
 % ---
 
 % ---
+% Pacotes para algoritmos
+% ---
+\newfloat[chapter]{algorithm}{loa}{Algoritmo}
+\newlistof{listofalgorithms}{loa}{Lista de Algoritmos}
+\newlistentry{algorithm}{loa}{0}
+\counterwithout{algorithm}{chapter}
+\usepackage{algpseudocode}
+
+% palavras-chave do algoritmo em português
+\algrenewtext{If}[1]{\textbf{se} #1 \textbf{então}}
+\algrenewtext{EndIf}{\textbf{fim se}}
+\algrenewtext{For}[1]{\textbf{para} #1 \textbf{faça}}
+\algrenewtext{EndFor}{\textbf{fim para}}
+\algrenewtext{While}[1]{\textbf{enquanto} #1 \textbf{faça}}
+\algrenewtext{EndWhile}{\textbf{fim enquanto}}
+\algrenewtext{Procedure}[2]{\textbf{procedimento} \textproc{#1}(#2)}
+\algrenewtext{EndProcedure}{\textbf{fim procedimento}}
+\algrenewtext{Function}[2]{\textbf{função} \textproc{#1}(#2)}
+\algrenewtext{EndFunction}{\textbf{fim função}}
+\algrenewcommand\algorithmicreturn{\textbf{retornar}}
+\providecommand{\algorithmautorefname}{Algoritmo}
+
+% ---
+
+% ---
 % Pacotes de citações
 % ---
 \usepackage[alf]{abntex2cite}	% Citações padrão ABNT

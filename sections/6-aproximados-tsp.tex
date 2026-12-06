@@ -165,19 +165,19 @@ multiconjuntos, pois $T$ e $E$ podem conter arestas com os mesmos extremos.
 	\noindent\textbf{Entrada:} grafo completo $G = (V, A)$ com custos métricos $c$\\
 	\noindent\textbf{Saída:} circuito hamiltoniano $H$
 	\begin{algorithmic}[1]
-	\STATE $H \gets \emptyset$
-	\STATE determine $T = (V, A_T)$, uma árvore geradora mínima de $G$
-	\STATE defina $G_0 = (V_0, A_0)$, em que $V_0$ é o conjunto de vértices de $T$
+	\State $H \gets \emptyset$
+	\State determine $T = (V, A_T)$, uma árvore geradora mínima de $G$
+	\State defina $G_0 = (V_0, A_0)$, em que $V_0$ é o conjunto de vértices de $T$
 	que possuem grau ímpar e $A_0 = \{\{i,j\} \in A \mid i,j \in V_0\}$
-	\STATE determine $E$, o emparelhamento perfeito de custo mínimo em $G_0$
-	\STATE faça $G' = (V, A_T \uplus E)$
-	\STATE determine um ciclo euleriano $L$ em $G'$
-	\STATE \COMMENT{Twice-Around}
-	\WHILE{$L \neq \emptyset$}
-	\STATE escolher sequencialmente $l_k \in L$
-	\STATE \textbf{se} $l_k \notin H$ \textbf{então} $H \gets H \cup \{l_k\}$
-	\STATE $L \gets L \setminus \{l_k\}$
-	\ENDWHILE
+	\State determine $E$, o emparelhamento perfeito de custo mínimo em $G_0$
+	\State faça $G' = (V, A_T \uplus E)$
+	\State determine um ciclo euleriano $L$ em $G'$
+	\Statex \Comment{Twice-Around}
+	\While{$L \neq \emptyset$}
+	\State escolher sequencialmente $l_k \in L$
+	\State \textbf{se} $l_k \notin H$ \textbf{então} $H \gets H \cup \{l_k\}$
+	\State $L \gets L \setminus \{l_k\}$
+	\EndWhile
 	\end{algorithmic}
 	\footnotesize{\textit{Fonte:} Carvalho (2019)}
 \end{algorithm}
@@ -235,7 +235,7 @@ dobro. O exemplo adota o par de lados opostos.
 	\centering
 	\caption{Maneiras de parear os quatro cantos}
 	\label{tab:emparelhamentos-quadrado}
-	\begin{tabular}{p{1.5cm}p{3.0cm}p{2.6cm}p{3.2cm}}
+	\begin{tabular}{>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.2cm}}
 		\hline
 		\textbf{Opção} & \textbf{Pares formados} & \textbf{Custo} & \textbf{Situação} \\
 		\hline

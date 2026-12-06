@@ -28,7 +28,9 @@ A tabela \ref{tab:comparacao-abordagens} apresenta as diferenças de cada aborda
 \centering
 \caption{Comparação entre algoritmos exatos, de aproximação e heurísticas.}
 \label{tab:comparacao-abordagens}
-\begin{tabular}{p{3.2cm}p{3.6cm}p{3.8cm}p{3.6cm}}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.6cm}}
 \hline
 \textbf{Critério} & \textbf{Algoritmos exatos} & \textbf{Algoritmos de aproximação} & \textbf{Heurísticas} \\
 \hline
@@ -87,7 +89,7 @@ Seja $G = (V,E)$ um grafo não dirigido. Uma cobertura de vértices de $G$ é um
 
 \begin{figure}[!ht]
     \centering
-    \caption{Exemplo de grafo não dirigido com vértices $1, 2, 3, 4, 5, 6$ e arestas $12, 23, 34, 45, 56$.}
+    \caption{Exemplo de grafo não dirigido com seis vértices ($1$ a $6$) e arestas $12, 23, 34, 45, 56$.}
     \label{fig:grafo-cobertura-vertices}
 
     \vspace{0.2cm}
@@ -108,14 +110,14 @@ Um algoritmo de aproximação pertinente para a cobertura de vértices é o \tex
 \caption{\textsc{Approx-Vertex-Cover}$(G)$}
 \label{alg:approx-vc}
 \begin{algorithmic}[1]
-\STATE $C \gets \emptyset$
-\STATE $E' \gets E[G]$
-\WHILE{$E' \neq \emptyset$}
-    \STATE escolher uma aresta arbitrária $(u,v)$ de $E'$
-    \STATE $C \gets C \cup \{u,v\}$
-    \STATE remover de $E'$ toda aresta incidente em $u$ ou em $v$
-\ENDWHILE
-\RETURN $C$
+\State $C \gets \emptyset$
+\State $E' \gets E[G]$
+\While{$E' \neq \emptyset$}
+    \State escolher uma aresta arbitrária $(u,v)$ de $E'$
+    \State $C \gets C \cup \{u,v\}$
+    \State remover de $E'$ toda aresta incidente em $u$ ou em $v$
+\EndWhile
+\State \Return $C$
 \end{algorithmic}
 \footnotesize{\textit{Fonte:} Elaborado pelos autores (2026)}
 \end{algorithm}
@@ -181,7 +183,7 @@ Como visto na seção anterior, uma garantia não pode comparar a solução enco
 \newtheorem{proof}{Demonstração}
 
 \begin{theorem}\label{thm:approx-vc}
-O algoritmo {Approx-Vertex-Cover} é um algoritmo polinomial de $2$-aproximação.
+O algoritmo \textnormal{\textsc{Approx-Vertex-Cover}} é uma $2$-aproximação polinomial.
 \end{theorem}
 
 \begin{proof}
